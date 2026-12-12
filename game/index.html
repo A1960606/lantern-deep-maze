@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0e17">
+  <title>Lantern Deep</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">✦</span> Lantern Deep</div>
+      <div class="top-actions">
+        <span class="seed" id="seed"></span>
+        <button class="icon-button" id="pause" type="button" title="Pause (P)" aria-label="Pause">Ⅱ</button>
+        <button class="icon-button" id="mute" type="button" title="Mute (M)" aria-label="Mute" aria-pressed="false">♪</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="field" aria-label="Maze">
+        <div class="hud">
+          <div class="metric"><span>Depth</span><strong id="depth">01</strong></div>
+          <div class="metric"><span>Time</span><strong id="time">00:00</strong></div>
+          <div class="metric"><span>Steps</span><strong id="steps">000</strong></div>
+          <div class="metric keys"><span>Ember keys</span><strong><i id="key-icons" aria-hidden="true">◇ ◇ ◇</i><b id="count">0 / 3</b></strong></div>
+        </div>
+        <div class="stage" id="stage">
+          <canvas id="maze" aria-label="Stone maze. Move using WASD, arrow keys, or the mouse."></canvas>
+          <div class="overlay title-screen" id="overlay">
+            <div class="dialog" id="dialog">
+              <p class="eyebrow" id="eyebrow"></p>
+              <h1 id="heading"></h1>
+              <p class="description" id="description"></p>
+              <dl class="results" id="results" hidden></dl>
+              <button class="primary" id="action" type="button"></button>
+              <p class="dialog-note" id="note"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="rail" aria-label="Expedition status">
+        <section class="panel map-panel">
+          <header><h2>Survey map</h2><span id="explored">0% EXPLORED</span></header>
+          <canvas id="map" aria-label="Minimap of visited passages"></canvas>
+          <div class="legend"><span><i class="dot you"></i>You</span><span><i class="dot gate"></i>Exit</span><span><i class="dot trail"></i>Visited</span></div>
+        </section>
+        <section class="panel vitals">
+          <header><h2>Vital signs</h2><span id="heart-label">3 / 3</span></header>
+          <div class="hearts" id="hearts" aria-label="Health"></div>
+          <div class="stamina-label"><span>Stamina</span><span id="stamina-value">100%</span></div>
+          <div class="meter" role="meter" id="stamina-meter" aria-label="Stamina" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="stamina"></i></div>
+        </section>
+        <section class="panel objective">
+          <span class="sigil" aria-hidden="true">◈</span>
+          <div><h2 id="objective">The sealed gate</h2><p id="hint">Find three ember keys in the maze’s dead ends.</p></div>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="controls" aria-label="Controls">
+      <span><kbd>WASD</kbd> <kbd>↑↓←→</kbd> Move</span>
+      <span><kbd>Click</kbd> Walk</span>
+      <span><kbd>Shift</kbd> Sprint</span>
+      <span><kbd>P</kbd> <kbd>Esc</kbd> Pause</span>
+      <span><kbd>R</kbd> Restart</span>
+      <span><kbd>M</kbd> Mute</span>
+    </footer>
+    <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
